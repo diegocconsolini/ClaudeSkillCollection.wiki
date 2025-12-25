@@ -3,6 +3,7 @@
 ---
 
 **Getting Started**
+- [Overview](Getting-Started)
 - [Installation](Getting-Started-Installation)
 - [First Session](Getting-Started-First-Session)
 - [Quick Reference](Getting-Started-Quick-Reference)
@@ -18,25 +19,34 @@
 ---
 
 **MCP Servers**
+- [Configuration](MCP-Configuration)
 - [Transports](MCP-Transports)
 - [Scopes](MCP-Scopes)
 - [Authentication](MCP-Authentication)
-- [Configuration](MCP-Configuration)
 - [Troubleshooting](MCP-Troubleshooting)
 
 ---
 
 **Plugins**
+- [Overview](Plugins)
 - [Lifecycle](Plugins-Lifecycle)
 - [Plugins vs MCP](Plugins-vs-MCP)
 - [Creating Plugins](Plugins-Creating)
 
 ---
 
-**Context & Sessions**
+**Context Optimization**
+- [Overview](Context-Optimization)
 - [What Consumes Context](Context-What-Consumes)
 - [Reduction Strategies](Context-Reduction-Strategies)
 - [Subagent Delegation](Context-Subagent-Delegation)
+
+---
+
+**Session Management**
+- [Overview](Session-Management)
+- [Task-Based Config](Session-Task-Based-Config)
+- [When to Restart](Session-When-to-Restart)
 - [Workflow Patterns](Session-Workflow-Patterns)
 
 ---
@@ -50,18 +60,20 @@
 ---
 
 **Examples**
-- [CLAUDE.md](Examples-CLAUDE-md-Minimal)
-- [MCP Configs](Examples-MCP-GitHub)
-- [Workflows](Examples-Workflow-Code-Review)
-- [Settings](Examples-Settings-Minimal)
+- [Index](Examples)
+- CLAUDE.md: [Minimal](Examples-CLAUDE-md-Minimal) | [TypeScript](Examples-CLAUDE-md-TypeScript) | [Python](Examples-CLAUDE-md-Python) | [Monorepo](Examples-CLAUDE-md-Monorepo)
+- MCP: [GitHub](Examples-MCP-GitHub) | [Database](Examples-MCP-Database) | [Multi-Server](Examples-MCP-Multi-Server)
+- Workflows: [Code Review](Examples-Workflow-Code-Review) | [Debugging](Examples-Workflow-Debugging) | [Data Analysis](Examples-Workflow-Data-Analysis)
+- Settings: [Minimal](Examples-Settings-Minimal) | [Team](Examples-Settings-Team) | [Security](Examples-Settings-Security)
 
 ---
 
 **Troubleshooting**
-- [MCP Issues](Troubleshooting-MCP)
+- [Overview](Troubleshooting)
 - [Context Issues](Troubleshooting-Context)
 - [Plugin Issues](Troubleshooting-Plugins)
 - [Platform Issues](Troubleshooting-Platform)
+- [MCP Issues](MCP-Troubleshooting)
 
 ---
 
