@@ -163,8 +163,72 @@ See the [CLAUDE.md Examples](Examples-CLAUDE-md-Minimal) for ready-to-use templa
 
 ---
 
+## Global vs Project Split
+
+Optimize context by separating global preferences from project-specific instructions.
+
+### Global (`~/.claude/CLAUDE.md`)
+
+Content that applies to **all** your projects:
+
+```markdown
+# Global Rules
+
+## Behavior
+- Be skeptical and concise
+- Prefer AskUserQuestion tool over guessing
+- No flattery
+
+## Session Start
+If project uses GitHub: `gh issue list --state open --limit 5`
+
+## Coding Rules
+- NO partial implementations
+- NO code duplication
+- NO dead code
+- NO over-engineering
+```
+
+### Project (`./.claude/CLAUDE.md`)
+
+Content specific to **this** project:
+
+```markdown
+# Project Session
+
+## Issue Workflow
+1. Read: `gh issue view {n}`
+2. Work
+3. Update: `gh issue comment {n}`
+4. Close: `gh issue close {n}`
+
+## Sub-Agents
+| Task | Agent |
+|------|-------|
+| Analyze logs | file-analyzer |
+| Run tests | test-runner |
+```
+
+### Rules Split
+
+| Content | Location | Why |
+|---------|----------|-----|
+| Personal behavior | `~/.claude/` | Your preferences everywhere |
+| Coding standards | `~/.claude/rules/` | Universal conventions |
+| Project workflow | `./.claude/` | Project-specific |
+| Project tools/agents | `./.claude/rules/` | Project-specific |
+
+### Benefits
+
+- **Smaller project files**: Less to maintain per-project
+- **Consistent experience**: Same behavior across all projects
+- **Easier updates**: Change once, applies everywhere
+
+---
+
 ## See Also
 
 - [Memory Architecture](Configuration-Memory-Architecture) - Priority levels
 - [Settings](Configuration-Settings) - settings.json configuration
 - [Permissions](Configuration-Permissions) - Allow/deny patterns
+- [Reduction Strategies](Context-Reduction-Strategies) - Optimize context

@@ -61,7 +61,7 @@
 
 **Examples**
 - [Index](Examples)
-- CLAUDE.md: [Minimal](Examples-CLAUDE-md-Minimal) | [TypeScript](Examples-CLAUDE-md-TypeScript) | [Python](Examples-CLAUDE-md-Python) | [Monorepo](Examples-CLAUDE-md-Monorepo)
+- CLAUDE.md: [Minimal](Examples-CLAUDE-md-Minimal) | [Optimized](Examples-CLAUDE-md-Optimized) | [TypeScript](Examples-CLAUDE-md-TypeScript) | [Python](Examples-CLAUDE-md-Python) | [Monorepo](Examples-CLAUDE-md-Monorepo)
 - MCP: [GitHub](Examples-MCP-GitHub) | [Database](Examples-MCP-Database) | [Multi-Server](Examples-MCP-Multi-Server)
 - Workflows: [Code Review](Examples-Workflow-Code-Review) | [Debugging](Examples-Workflow-Debugging) | [Data Analysis](Examples-Workflow-Data-Analysis)
 - Settings: [Minimal](Examples-Settings-Minimal) | [Team](Examples-Settings-Team) | [Security](Examples-Settings-Security)

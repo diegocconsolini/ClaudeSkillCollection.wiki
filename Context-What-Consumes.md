@@ -38,17 +38,32 @@ Reading files loads them into context:
 
 ### CLAUDE.md Files
 
-All CLAUDE.md files in the hierarchy load:
+All CLAUDE.md files in the hierarchy load **automatically at session start**:
 
 | Level | Location | Loads When |
 |-------|----------|------------|
 | 1 | Enterprise | Always |
-| 2 | User (~/.claude/) | Always |
-| 3 | Parent directories | If path rules match |
-| 4 | Project root | Always |
-| 5 | Subdirectories | When working there |
+| 2 | `~/.claude/CLAUDE.md` | Always (global) |
+| 3 | `~/.claude/rules/*.md` | Always (global rules) |
+| 4 | `./CLAUDE.md` | Always (project root) |
+| 5 | `./.claude/CLAUDE.md` | Always (project) |
+| 6 | `./.claude/rules/*.md` | Always (all files!) |
 
-**Tip**: Keep CLAUDE.md files focused. Split large files.
+**Real-world example**:
+```
+Session start auto-loads:
+├── ~/.claude/CLAUDE.md        (~500 bytes)
+├── ~/.claude/rules/*.md       (~1.5 KB total)
+├── ./CLAUDE.md                (~1.5 KB)
+├── ./.claude/CLAUDE.md        (~500 bytes)
+└── ./.claude/rules/*.md       (~1.5 KB total)
+                               ─────────────
+                               ~5 KB before you type anything
+```
+
+**Warning**: Unoptimized rules can consume 25-35KB at session start!
+
+**Tip**: Keep CLAUDE.md files focused. Audit rules regularly.
 
 ---
 

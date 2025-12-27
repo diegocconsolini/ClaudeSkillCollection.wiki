@@ -214,6 +214,59 @@ Read NOTES.md for context on previous work
 
 ---
 
+## Strategy 11: Audit and Optimize Rules
+
+**Problem**: Rules files in `.claude/rules/` accumulate and bloat.
+
+**Solution**: Regular audit and consolidation.
+
+### Real-World Case Study
+
+A project had 9 rules files consuming 25KB at session start:
+
+| Before | After | Reduction |
+|--------|-------|-----------|
+| 9 files, 25.5 KB | 6 files, 2.9 KB | **89%** |
+| 21% context at start | 5-7% context | **~15% saved** |
+
+### Audit Checklist
+
+```bash
+# Check current rules size
+wc -c ~/.claude/rules/*.md .claude/rules/*.md 2>/dev/null
+
+# List all rules files
+ls -la ~/.claude/rules/ .claude/rules/
+```
+
+### Common Issues Found
+
+| Issue | Example | Fix |
+|-------|---------|-----|
+| Over-explained | 117 lines for `date -u` command | Reduce to 3 lines |
+| Duplicated | Same content in 3 files | Merge into one |
+| Wrong tool | Cursor rules in Claude Code | Delete |
+| Generic advice | "Be concise" (Claude knows) | Remove |
+| Unused | Rules for tools not installed | Delete |
+
+### Optimization Actions
+
+1. **Delete unused**: Rules for tools/workflows you don't use
+2. **Merge related**: Combine overlapping files
+3. **Trim verbose**: Remove examples Claude doesn't need
+4. **Split global/project**: Move universal rules to `~/.claude/rules/`
+
+### Global vs Project Rules
+
+| Content | Location | Why |
+|---------|----------|-----|
+| Personal behavior (tone, style) | `~/.claude/` | Applies everywhere |
+| Coding standards (no dead code) | `~/.claude/` | Universal preference |
+| Project workflow (issue tracking) | `./.claude/` | Project-specific |
+| Project agents/tools | `./.claude/` | Project-specific |
+
+---
+
 ## Quick Reference
 
 | Issue | Solution |
@@ -224,6 +277,8 @@ Read NOTES.md for context on previous work
 | Large CLAUDE.md | Split into smaller files |
 | MCP returning too much | Limit output tokens |
 | Vague responses | Ask specific questions |
+| High context at start | Audit rules files |
+| Rules accumulating | Merge and optimize |
 
 ---
 

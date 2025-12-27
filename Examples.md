@@ -9,6 +9,7 @@ Ready-to-use configurations for common scenarios.
 | Example | Description |
 |---------|-------------|
 | [Minimal](Examples-CLAUDE-md-Minimal) | Bare minimum, ~10 lines |
+| [Optimized](Examples-CLAUDE-md-Optimized) | Global + project split, 85% context reduction |
 | [TypeScript](Examples-CLAUDE-md-TypeScript) | Full TypeScript/React project |
 | [Python](Examples-CLAUDE-md-Python) | Python/FastAPI project |
 | [Monorepo](Examples-CLAUDE-md-Monorepo) | Multi-package repository |
