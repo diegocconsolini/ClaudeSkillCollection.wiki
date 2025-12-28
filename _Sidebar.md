@@ -18,6 +18,17 @@
 
 ---
 
+**Hooks**
+- [Overview](Hooks-Overview)
+- [Stop Hooks](Hooks-Stop)
+- [PreToolUse Hooks](Hooks-PreToolUse)
+- [PostToolUse Hooks](Hooks-PostToolUse)
+- [Examples](Hooks-Examples)
+- [Best Practices](Hooks-Best-Practices)
+- [Long-Running Tasks](Hooks-Long-Running-Tasks)
+
+---
+
 **MCP Servers**
 - [Configuration](MCP-Configuration)
 - [Transports](MCP-Transports)
