@@ -16,14 +16,21 @@ Use CLAUDE.md to:
 
 ## File Locations
 
-See [Memory Architecture](Configuration-Memory-Architecture) for the complete 5-level priority system.
+See [Memory Architecture](Configuration-Memory-Architecture) for the complete priority system.
 
 | Location | Scope | Shared |
 |----------|-------|--------|
-| `./CLAUDE.md` | Project root | Yes (git) |
-| `./CLAUDE.local.md` | Personal overrides | No (gitignored) |
-| `~/.claude/CLAUDE.md` | Global personal | No |
+| Enterprise policy (see [Memory Architecture](Configuration-Memory-Architecture)) | Organization-wide | Managed by IT |
+| `./CLAUDE.md` or `./.claude/CLAUDE.md` | Project (team-shared) | Yes (git) |
 | `./.claude/rules/*.md` | Modular rules | Yes (git) |
+| `./CLAUDE.local.md` | Personal project overrides | No (gitignored) |
+| `~/.claude/CLAUDE.md` | Global personal | No |
+| `~/.claude/rules/*.md` | Global personal rules | No |
+
+**Notes:**
+- Target under **200 lines** per CLAUDE.md file — longer files consume more context and reduce adherence
+- Use `/init` command to auto-generate a starter CLAUDE.md by analyzing your codebase
+- Use `/memory` command to view all loaded memory files in your session
 
 ---
 
@@ -113,7 +120,8 @@ Rules in `.claude/rules/` can target specific files using YAML frontmatter:
 ```markdown
 # .claude/rules/react.md
 ---
-paths: src/components/**/*.tsx
+paths:
+  - "src/components/**/*.tsx"
 ---
 
 # React Component Rules
@@ -122,17 +130,30 @@ paths: src/components/**/*.tsx
 - Include prop types
 ```
 
+Multiple patterns and brace expansion are supported:
+
+```yaml
+paths:
+  - "src/**/*.{ts,tsx}"
+  - "lib/**/*.ts"
+  - "tests/**/*.test.ts"
+```
+
 **Supported glob patterns:**
-- `**/*.ts` - All TypeScript files
-- `src/**/*` - All files in src
-- `*.md` - All markdown in current dir
-- `{src,lib}/**/*.ts` - Multiple directories
+- `**/*.ts` — All TypeScript files recursively
+- `src/**/*` — All files in src
+- `*.md` — All markdown in current dir
+- `{src,lib}/**/*.ts` — Multiple directories with brace expansion
+
+**Rules without `paths:` frontmatter** load at session start with the same priority as `.claude/CLAUDE.md`.
+
+**Rules with `paths:` frontmatter** only load when Claude reads matching files — this saves context.
 
 ---
 
 ## Importing Other Files
 
-CLAUDE.md can import content from other files:
+CLAUDE.md can reference content from other files using `@` syntax:
 
 ```markdown
 See @README for project overview.
@@ -148,8 +169,25 @@ See @package.json for available commands.
 **Rules:**
 - Supports relative and absolute paths
 - Imports not evaluated inside code blocks
-- Maximum depth: 5 hops
+- Maximum depth: 5 hops (recursive imports supported)
 - View loaded memories with `/memory` command
+
+---
+
+## Monorepo Support
+
+In monorepos, you can exclude specific CLAUDE.md files using `claudeMdExcludes` in `.claude/settings.local.json`:
+
+```json
+{
+  "claudeMdExcludes": [
+    "packages/legacy/**",
+    "apps/deprecated-app/CLAUDE.md"
+  ]
+}
+```
+
+This prevents irrelevant CLAUDE.md files from loading when working in a specific package.
 
 ---
 
@@ -176,7 +214,7 @@ Content that applies to **all** your projects:
 
 ## Behavior
 - Be skeptical and concise
-- Prefer AskUserQuestion tool over guessing
+- Never guess — always ask the user when uncertain
 - No flattery
 
 ## Session Start
@@ -187,6 +225,17 @@ If project uses GitHub: `gh issue list --state open --limit 5`
 - NO code duplication
 - NO dead code
 - NO over-engineering
+```
+
+### Global Rules (`~/.claude/rules/`)
+
+Modular rules that apply to **all** your projects:
+
+```bash
+~/.claude/rules/
+├── behavior.md        # How Claude should behave
+├── coding.md          # Universal coding standards
+└── security.md        # Security requirements
 ```
 
 ### Project (`./.claude/CLAUDE.md`)
@@ -213,10 +262,11 @@ Content specific to **this** project:
 
 | Content | Location | Why |
 |---------|----------|-----|
-| Personal behavior | `~/.claude/` | Your preferences everywhere |
-| Coding standards | `~/.claude/rules/` | Universal conventions |
-| Project workflow | `./.claude/` | Project-specific |
-| Project tools/agents | `./.claude/rules/` | Project-specific |
+| Personal behavior | `~/.claude/CLAUDE.md` | Your preferences everywhere |
+| Universal coding standards | `~/.claude/rules/` | Consistent across all projects |
+| Project workflow | `./CLAUDE.md` or `./.claude/CLAUDE.md` | Project-specific |
+| Path-specific rules | `./.claude/rules/` | Only load for matching files |
+| Personal project overrides | `./CLAUDE.local.md` | Not committed to git |
 
 ### Benefits
 
@@ -228,7 +278,7 @@ Content specific to **this** project:
 
 ## See Also
 
-- [Memory Architecture](Configuration-Memory-Architecture) - Priority levels
-- [Settings](Configuration-Settings) - settings.json configuration
-- [Permissions](Configuration-Permissions) - Allow/deny patterns
-- [Reduction Strategies](Context-Reduction-Strategies) - Optimize context
+- [Memory Architecture](Configuration-Memory-Architecture) — Priority levels and auto-memory
+- [Settings](Configuration-Settings) — settings.json configuration
+- [Permissions](Configuration-Permissions) — Allow/deny patterns
+- [Reduction Strategies](Context-Reduction-Strategies) — Optimize context
